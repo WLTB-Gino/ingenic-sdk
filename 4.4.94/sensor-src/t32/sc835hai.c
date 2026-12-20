@@ -415,8 +415,8 @@ static struct regval_list sc835hai_init_regs_3840_2160_20fps_mipi_560Mbps[] = {
 	{0x30b8,0x44},
 	{0x320c,0x08},
 	{0x320d,0x34},
-	{0x320e,0x0a},
-	{0x320f,0x3b},
+	{0x320e,0x08},
+	{0x320f,0xca},
 	{0x3301,0x0a},
 	{0x3302,0x10},
 	{0x3303,0x10},
@@ -508,10 +508,10 @@ static struct regval_list sc835hai_init_regs_3840_2160_20fps_mipi_560Mbps[] = {
 	{0x36a7,0x4f},
 	{0x36a8,0x4f},
 	{0x36d0,0x15},
-	{0x36ea,0x0e},
+	{0x36ea,0x0f},
 	{0x36eb,0x04},
-	{0x36ec,0x53},
-	{0x36ed,0x2a},
+	{0x36ec,0x43},
+	{0x36ed,0x3a},
 	{0x370f,0x01},
 	{0x3721,0x6c},
 	{0x3724,0xe5},
@@ -522,10 +522,10 @@ static struct regval_list sc835hai_init_regs_3840_2160_20fps_mipi_560Mbps[] = {
 	{0x37b2,0xfb},
 	{0x37b3,0x41},
 	{0x37b4,0x43},
-	{0x37fa,0x0b},
+	{0x37fa,0xc7},
 	{0x37fb,0x31},
 	{0x37fc,0x00},
-	{0x37fd,0x26},
+	{0x37fd,0x36},
 	{0x3905,0x0f},
 	{0x391f,0x41},
 	{0x3933,0x80},
@@ -572,8 +572,8 @@ static struct regval_list sc835hai_init_regs_3840_2160_20fps_mipi_560Mbps[] = {
 	{0x57ab,0x7f},
 	{0x57ac,0x00},
 	{0x57ad,0x00},
-	{0x36e9,0x44},
-	{0x37f9,0x44},
+	{0x36e9,0x53},
+	{0x37f9,0x53},
 	/* {SENSOR_REG_DELAY,0x5}, */
 	/* {0x0100,0x01}, */
 	{SENSOR_REG_END, 0x00},/* END MARKER */
@@ -586,7 +586,7 @@ static struct tx_isp_sensor_win_setting sc835hai_win_sizes[] = {
 	{
 		.width          = 3840,
 		.height         = 2160,
-		.fps            = 20 << 16 | 1,
+		.fps            = 30 << 16 | 1,
 		.mbus_code      = TISP_VI_FMT_SBGGR10_1X10,
 		.colorspace     = TISP_COLORSPACE_SRGB,
 		.regs           = sc835hai_init_regs_3840_2160_20fps_mipi_560Mbps,
@@ -868,12 +868,12 @@ static int sc835hai_setting_select(struct tx_isp_subdev *sd, int deboot)
 		sc835hai_attr.again.apply_delay = 2;
 
 		sc835hai_attr.integration_time.value = 0xb60;
-		sc835hai_attr.integration_time.max = 2619 - 7;//(2619*2 - 13)/2
+		sc835hai_attr.integration_time.max = 2250 - 7;
 		sc835hai_attr.integration_time.min = 4;
 		sc835hai_attr.integration_time.apply_delay = 2;
 
 		sc835hai_attr.total_width = 2100;
-		sc835hai_attr.total_height = 2619;
+		sc835hai_attr.total_height = 2250;
 
 		sc835hai_attr.expo_fs = 1;
 
@@ -1244,7 +1244,7 @@ static int sc835hai_set_fps(struct tx_isp_subdev *sd, int fps)
 
 	switch (info->default_boot) {
 	case 0:
-		sclk = 2100 * 2619 * 20;  /**< HTS * VTS * FPS */
+		sclk = 2100 * 2250 * 30;  /**< HTS * VTS * FPS */
 		max_fps = wsize->fps;
 		break;
 	default:
