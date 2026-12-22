@@ -801,7 +801,18 @@ static int sc835hai_clk_set(struct tx_isp_subdev *sd, struct clk *sclka, int mcl
 			if(((rate / 1000) % (mclk / 1000)) != 0) {
 				switch(mclk) {
 				case 24000000:
-					private_clk_set_rate(sclka, 1200000000);
+					/*
+					 * VPLL is already at the factory
+					 * rate (1000 MHz, u-boot SPL
+					 * 0007-t32-set-vpll-to-factory-
+					 * 1000mhz.patch). Request the same
+					 * rate so the clk core treats it
+					 * as unchanged and VPLL stays on
+					 * the factory media-clock bus
+					 * (A/S/V = 1000/2 = 500 MHz) for
+					 * the whole boot.
+					 */
+					private_clk_set_rate(sclka, 1000000000);
 					break;
 				case 27000000:
 				case 37125000:
